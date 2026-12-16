@@ -1,0 +1,41 @@
+$ git rev-parse HEAD
+de853abbb1cd2167a4223981d4878cee57668aa4
+$ git status --porcelain
+$ git rev-parse HEAD:test_loader.py
+c54d326ef747df96962ad2bf7c9c59694bf8ede4
+$ python --version
+Python 3.12.14
+$ python -B -m unittest -v
+test_1_old (test_loader.ScheduleTests.test_1_old) ...
+{"startsAt":"2026-12-16T19:30:00+03:00"}
+Ожидание: ('OK', '2026-12-16T19:30:00+03:00')
+Результат: ('OK', '2026-12-16T19:30:00+03:00')
+ok
+test_2_new (test_loader.ScheduleTests.test_2_new) ...
+{"startAt":"2026-12-16T19:30:00+03:00"}
+Ожидание: ('OK', '2026-12-16T19:30:00+03:00')
+Результат: ('OK', '2026-12-16T19:30:00+03:00')
+ok
+test_3_conflict (test_loader.ScheduleTests.test_3_conflict) ...
+{"startsAt":"2026-12-16T19:30:00+03:00","startAt":"2026-12-16T20:00:00+03:00"}
+Ожидание: ('ERROR', 'TIME_CONFLICT')
+Результат: ('ERROR', 'TIME_CONFLICT')
+ok
+test_4_missing (test_loader.ScheduleTests.test_4_missing) ...
+{"title":"Ночное наблюдение"}
+Ожидание: ('ERROR', 'MISSING_TIME')
+Результат: ('ERROR', 'MISSING_TIME')
+ok
+test_5_equal (test_loader.ScheduleTests.test_5_equal) ...
+{"startsAt":"2026-12-16T19:30:00+03:00","startAt":"2026-12-16T19:30:00+03:00"}
+Ожидание: ('OK', '2026-12-16T19:30:00+03:00')
+Результат: ('OK', '2026-12-16T19:30:00+03:00')
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
+Exit code: 0
+$ git status --porcelain

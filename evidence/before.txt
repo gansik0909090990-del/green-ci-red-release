@@ -1,0 +1,75 @@
+$ git rev-parse HEAD
+8c12f94c23177c8dfe4d98959c3a1b0e34ccf173
+$ git status --porcelain
+$ git rev-parse HEAD:test_loader.py
+c54d326ef747df96962ad2bf7c9c59694bf8ede4
+$ python --version
+Python 3.12.14
+$ python -B -m unittest -v
+test_1_old (test_loader.ScheduleTests.test_1_old) ...
+{"startsAt":"2026-12-16T19:30:00+03:00"}
+Ожидание: ('OK', '2026-12-16T19:30:00+03:00')
+Результат: ('ERROR', 'MISSING_TIME')
+FAIL
+test_2_new (test_loader.ScheduleTests.test_2_new) ...
+{"startAt":"2026-12-16T19:30:00+03:00"}
+Ожидание: ('OK', '2026-12-16T19:30:00+03:00')
+Результат: ('OK', '2026-12-16T19:30:00+03:00')
+ok
+test_3_conflict (test_loader.ScheduleTests.test_3_conflict) ...
+{"startsAt":"2026-12-16T19:30:00+03:00","startAt":"2026-12-16T20:00:00+03:00"}
+Ожидание: ('ERROR', 'TIME_CONFLICT')
+Результат: ('OK', '2026-12-16T20:00:00+03:00')
+FAIL
+test_4_missing (test_loader.ScheduleTests.test_4_missing) ...
+{"title":"Ночное наблюдение"}
+Ожидание: ('ERROR', 'MISSING_TIME')
+Результат: ('ERROR', 'MISSING_TIME')
+ok
+test_5_equal (test_loader.ScheduleTests.test_5_equal) ...
+{"startsAt":"2026-12-16T19:30:00+03:00","startAt":"2026-12-16T19:30:00+03:00"}
+Ожидание: ('OK', '2026-12-16T19:30:00+03:00')
+Результат: ('OK', '2026-12-16T19:30:00+03:00')
+ok
+
+======================================================================
+FAIL: test_1_old (test_loader.ScheduleTests.test_1_old)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_loader.py", line 22, in test_1_old
+    self.check_case('{"startsAt":"2026-12-16T19:30:00+03:00"}', ("OK", TIME))
+  File "test_loader.py", line 19, in check_case
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ('ERROR', 'MISSING_TIME') != ('OK', '2026-12-16T19:30:00+03:00')
+
+First differing element 0:
+'ERROR'
+'OK'
+
+- ('ERROR', 'MISSING_TIME')
++ ('OK', '2026-12-16T19:30:00+03:00')
+
+======================================================================
+FAIL: test_3_conflict (test_loader.ScheduleTests.test_3_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_loader.py", line 28, in test_3_conflict
+    self.check_case(
+  File "test_loader.py", line 19, in check_case
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ('OK', '2026-12-16T20:00:00+03:00') != ('ERROR', 'TIME_CONFLICT')
+
+First differing element 0:
+'OK'
+'ERROR'
+
+- ('OK', '2026-12-16T20:00:00+03:00')
++ ('ERROR', 'TIME_CONFLICT')
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=2)
+
+Exit code: 1
+$ git status --porcelain
